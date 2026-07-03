@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saúde do Portfólio & Quick Wash — Creator Ads</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F5F8;
+    --card:#FFFFFF;
+    --card-border:#E7E8E9;
+    --paper:#FBF9FC;
+    --paper-border:#E3DCE8;
+    --text:#1D2548;
+    --muted:#6B7080;
+    --muted-2:#9DA0AC;
+    --accent:#B16B75;
+    --accent-strong:#845057;
+    --accent-soft:#F8E7E8;
+    --tier1:#1D2548;
+    --tier1-dark:#1D2548;
+    --tier1-soft:#E8E9F0;
+    --enterprise:#845057;
+    --enterprise-dark:#613A40;
+    --enterprise-soft:#F8E7E8;
+    --tier2:#726983;
+    --tier2-dark:#585165;
+    --tier2-soft:#EDEAF4;
+    --tier3:#737474;
+    --tier3-dark:#5B5C5C;
+    --tier3-soft:#EFEFEF;
+    --bad:#613A40;
+    --bad-dark:#613A40;
+    --bad-soft:#F2C3C6;
+    --shadow: 0 1px 2px rgba(20,24,34,0.04), 0 8px 24px -12px rgba(20,24,34,0.10);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Inter', sans-serif;
+    line-height:1.5;
+    padding-bottom:60px;
+  }
+  .mono{font-family:'JetBrains Mono', monospace;}
+  .display{font-family:'Space Grotesk', sans-serif;}
+
+  /* ---------- NAV ---------- */
+  .topnav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(243,244,247,0.88);
+    backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--card-border);
+    padding:14px 32px;
+    display:flex; align-items:center; justify-content:space-between; gap:20px;
+    flex-wrap:wrap;
+  }
+  .brand{display:flex; align-items:center; gap:10px;}
+  .brand-mark{
+    width:30px; height:30px; border-radius:8px;
+    background:linear-gradient(135deg, var(--accent), var(--enterprise));
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Space Grotesk'; font-weight:700; color:#fff; font-size:13px;
+  }
+  .brand-text{font-family:'Space Grotesk'; font-weight:600; font-size:14.5px; letter-spacing:0.01em; color:var(--text);}
+  .brand-text span{color:var(--muted); font-weight:500;}
+  .navlinks{display:flex; gap:6px; flex-wrap:wrap;}
+  .navlinks a{
+    font-size:12.5px; font-weight:600; color:var(--muted);
+    text-decoration:none; padding:7px 13px; border-radius:20px;
+    border:1px solid transparent; transition:all .15s ease;
+    white-space:nowrap;
+  }
+  .navlinks a:hover{color:var(--text); border-color:var(--card-border); background:#fff;}
+  .navlinks a.active{color:#fff; background:var(--accent); border-color:var(--accent);}
+
+  /* ---------- LAYOUT ---------- */
+  .wrap{max-width:1280px; margin:0 auto; padding:0 32px;}
+  main{display:flex; flex-direction:column; gap:64px; padding-top:48px;}
+  section{scroll-margin-top:76px;}
+  .section-head{margin-bottom:26px; display:flex; flex-direction:column; gap:6px;}
+  .eyebrow{
+    font-size:11.5px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase;
+    color:var(--accent-strong); display:flex; align-items:center; gap:8px;
+  }
+  .eyebrow::before{content:''; width:16px; height:1.5px; background:var(--accent);}
+  .section-title{font-family:'Space Grotesk'; font-weight:600; font-size:28px; letter-spacing:-0.01em; color:var(--text);}
+  .section-sub{color:var(--muted); font-size:14.5px; max-width:760px;}
+
+  /* ---------- HERO ---------- */
+  .hero{padding-top:56px; display:flex; flex-direction:column; gap:34px;}
+  .hero-top{display:flex; justify-content:space-between; align-items:flex-end; gap:30px; flex-wrap:wrap;}
+  .hero-eyebrow{font-size:12px; font-weight:700; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted-2); margin-bottom:14px;}
+  .hero h1{font-family:'Space Grotesk'; font-weight:700; font-size:clamp(32px,4.2vw,50px); letter-spacing:-0.02em; max-width:780px; color:var(--text);}
+  .hero h1 em{font-style:normal; color:var(--accent-strong);}
+  .hero p.lede{color:var(--muted); font-size:15.5px; max-width:560px; margin-top:14px;}
+  .hero-note{
+    font-size:12.5px; color:var(--muted); max-width:300px; text-align:right;
+    border-left:2px solid var(--card-border); padding-left:14px;
+  }
+  .hero-stats{display:grid; grid-template-columns:repeat(4,1fr); gap:16px;}
+  .stat-card{
+    background:var(--card); border:1px solid var(--card-border); border-radius:16px;
+    padding:22px 22px 20px; box-shadow:var(--shadow);
+  }
+  .stat-card .num{font-family:'Space Grotesk'; font-weight:700; font-size:32px; color:var(--text);}
+  .stat-card .lbl{color:var(--muted); font-size:12.5px; margin-top:6px; font-weight:500;}
+
+  /* ---------- CARDS / GRID ---------- */
+  .grid{display:grid; gap:18px;}
+  .grid-2{grid-template-columns:1fr 1fr;}
+  .grid-3{grid-template-columns:repeat(3,1fr);}
+  .grid-4{grid-template-columns:repeat(4,1fr);}
+  .card{
+    background:var(--card); border:1px solid var(--card-border); border-radius:16px; padding:24px; box-shadow:var(--shadow);
+  }
+  .card-tight{padding:18px 20px;}
+  .card-label{font-size:11.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted-2);}
+
+  /* ---------- FACTOR CARDS (health score weights) ---------- */
+  .factor-card{
+    background:var(--card); border:1px solid var(--card-border); border-radius:16px; padding:22px; position:relative; overflow:hidden; box-shadow:var(--shadow);
+  }
+  .factor-top{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:12px;}
+  .factor-weight{font-family:'Space Grotesk'; font-weight:700; font-size:30px; color:var(--accent-strong);}
+  .factor-bar{height:5px; border-radius:4px; background:#EFEFEF; margin:4px 0 16px; overflow:hidden;}
+  .factor-bar > div{height:100%; background:var(--accent); border-radius:4px;}
+  .factor-name{font-family:'Space Grotesk'; font-weight:600; font-size:15.5px; margin-bottom:6px; color:var(--text);}
+  .factor-desc{color:var(--muted); font-size:13px; margin-bottom:14px; line-height:1.55;}
+  .factor-scale{display:flex; flex-direction:column; gap:5px; font-size:12px;}
+  .factor-scale div{display:flex; justify-content:space-between; color:var(--muted); font-family:'JetBrains Mono';}
+  .factor-scale strong{color:var(--text); font-weight:600;}
+
+  /* ---------- THRESHOLDS ---------- */
+  .thresholds{display:grid; grid-template-columns:repeat(4,1fr); gap:14px; margin-top:16px;}
+  .threshold{border-radius:14px; padding:16px 18px; border:1px solid transparent;}
+  .threshold .range{font-family:'JetBrains Mono'; font-size:12px; font-weight:700; margin-bottom:6px;}
+  .threshold .name{font-family:'Space Grotesk'; font-weight:600; font-size:16px; margin-bottom:5px;}
+  .threshold .desc{font-size:12.5px; color:var(--muted); line-height:1.5;}
+  .t-expandir{background:var(--tier1-soft); border-color:#C9CCE0;}
+  .t-expandir .range, .t-expandir .name{color:var(--tier1-dark);}
+  .t-proteger{background:var(--tier2-soft); border-color:#DCD4E8;}
+  .t-proteger .range, .t-proteger .name{color:var(--tier2-dark);}
+  .t-recuperar{background:var(--enterprise-soft); border-color:#EFC9CD;}
+  .t-recuperar .range, .t-recuperar .name{color:var(--enterprise-dark);}
+  .t-alerta{background:var(--bad-soft); border-color:#E6A8AD;}
+  .t-alerta .range, .t-alerta .name{color:var(--bad-dark);}
+
+  /* ---------- LEDGER / RECEIPT (calc rationale signature element) ---------- */
+  .ledger{
+    background:var(--paper); border:1px solid var(--paper-border); border-radius:16px;
+    padding:22px 24px; font-family:'JetBrains Mono'; box-shadow:var(--shadow);
+  }
+  .ledger-title{
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:12px; color:var(--muted-2); text-transform:uppercase; letter-spacing:0.06em;
+    padding-bottom:14px; margin-bottom:6px; border-bottom:1px solid var(--paper-border);
+  }
+  .ledger-title b{color:var(--text); font-family:'Space Grotesk'; text-transform:none; letter-spacing:0; font-size:14.5px;}
+  .ledger-line{
+    display:flex; justify-content:space-between; gap:16px; align-items:baseline;
+    padding:11px 0; border-bottom:1px dashed #DED6E3; font-size:13px;
+  }
+  .ledger-line:last-of-type{border-bottom:none;}
+  .ledger-line .lterm{color:var(--muted); flex:1;}
+  .ledger-line .lterm b{color:var(--text); font-weight:600;}
+  .ledger-line .lval{color:var(--text); white-space:nowrap; font-weight:600;}
+  .ledger-total{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-top:14px; padding-top:14px; border-top:1px solid var(--paper-border);
+  }
+  .ledger-total .ltxt{font-size:13px; color:var(--muted); font-family:'Inter';}
+  .ledger-total .lnum{font-family:'Space Grotesk'; font-size:26px; font-weight:700; color:var(--accent-strong);}
+
+  /* ---------- AUDITED HEALTH SCORE CARD (reference style) ---------- */
+  .audit-card{
+    background:var(--paper); border:1px solid var(--paper-border); border-radius:18px; padding:26px 26px 24px; box-shadow:var(--shadow);
+    display:flex; flex-direction:column; height:100%;
+  }
+  .audit-head{display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:6px;}
+  .audit-label{font-size:11.5px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted-2);}
+  .audit-formula{font-family:'JetBrains Mono'; font-size:11px; color:var(--muted-2); text-align:right; line-height:1.6;}
+  .audit-total{font-family:'Space Grotesk'; font-weight:700; font-size:44px; color:var(--accent-strong); margin:2px 0 22px;}
+  .audit-row{margin-bottom:18px;}
+  .audit-row-top{display:flex; justify-content:space-between; align-items:baseline; margin-bottom:7px; gap:10px;}
+  .audit-row-name{font-size:13.5px; font-weight:600; color:var(--text);}
+  .audit-row-name span{font-weight:400; color:var(--muted); font-size:12.5px;}
+  .audit-row-calc{font-family:'JetBrains Mono'; font-size:12.5px; color:var(--muted); white-space:nowrap;}
+  .audit-row-calc b{color:var(--accent-strong); font-weight:700;}
+  .audit-bar-track{height:7px; border-radius:5px; background:#ECE6F0; overflow:hidden;}
+  .audit-bar-fill{height:100%; border-radius:5px; background:linear-gradient(90deg, var(--accent) 0%, var(--accent-strong) 100%);}
+  .audit-footer{margin-top:auto; padding-top:18px; border-top:1px solid var(--paper-border); display:flex; justify-content:space-between; align-items:center;}
+  .audit-footer-label{font-size:13px; color:var(--muted);}
+  .audit-footer-num{font-family:'Space Grotesk'; font-weight:700; font-size:24px; color:var(--accent-strong);}
+  .audit-tag{display:inline-block; margin-top:14px; font-size:12.5px; font-weight:600; padding:5px 12px; border-radius:20px;}
+  .audit-tag.maturidade{background:var(--tier2-soft); color:var(--tier2-dark);}
+
+  .scale-wrap{margin-top:22px; position:relative; padding-top:26px;}
+  .scale-badge{
+    position:absolute; top:0; transform:translateX(-50%);
+    background:var(--accent); color:#fff; font-family:'Space Grotesk'; font-weight:700; font-size:13px;
+    padding:4px 11px; border-radius:20px; box-shadow:0 2px 6px rgba(217,113,30,0.35);
+  }
+  .scale-badge::after{
+    content:''; position:absolute; bottom:-5px; left:50%; transform:translateX(-50%);
+    width:9px; height:9px; background:inherit; clip-path:polygon(0 0,100% 0,50% 100%);
+  }
+  .scale-track{display:flex; height:14px; border-radius:8px; overflow:hidden; gap:2px;}
+  .scale-seg{flex:1; display:flex; align-items:center; justify-content:center;}
+  .scale-seg.s-alerta{background:#F6DDE0;}
+  .scale-seg.s-recuperar{background:#F6DDE0;}
+  .scale-seg.s-proteger{background:#E6E1EF;}
+  .scale-seg.s-expandir{background:#DEDFEA;}
+  .scale-seg.active{filter:saturate(1.4);}
+  .scale-seg.s-recuperar.active{background:var(--accent);}
+  .scale-labels{display:flex; margin-top:8px;}
+  .scale-labels div{flex:1; text-align:center; font-size:11.5px; font-weight:700;}
+  .sl-alerta{color:var(--bad-dark);}
+  .sl-recuperar{color:var(--accent-strong);}
+  .sl-proteger{color:var(--tier2-dark);}
+  .sl-expandir{color:var(--tier1-dark);}
+
+  /* ---------- QUADRANT ---------- */
+  .quad-legend{display:flex; gap:22px; flex-wrap:wrap; margin-top:14px;}
+  .quad-legend .li{display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--muted); font-weight:500;}
+  .quad-legend .dot{width:10px; height:10px; border-radius:50%; display:inline-block;}
+
+  /* ---------- CHART CONTAINERS ---------- */
+  .chart-box{position:relative;}
+  .chart-tooltip{
+    position:absolute; pointer-events:none; background:#1D2548; color:#fff;
+    font-family:'Inter'; font-size:12px; line-height:1.5; padding:7px 11px; border-radius:9px;
+    opacity:0; transform:translate(-50%,-125%); transition:opacity .12s ease; white-space:nowrap; z-index:20;
+    box-shadow:0 6px 16px rgba(20,24,34,0.25);
+  }
+  .chart-tooltip b{color:#fff; font-family:'Space Grotesk';}
+  .chart-tooltip.visible{opacity:1;}
+  .pt-hit{cursor:pointer;}
+  .pt{transition:r .12s ease;}
+  .pt-hit:hover + .pt{r:6.5;}
+  .chart-legend{display:flex; gap:18px; justify-content:center; margin-top:10px; flex-wrap:wrap;}
+  .chart-legend .li{display:flex; align-items:center; gap:7px; font-size:12px; color:var(--muted); font-weight:600;}
+  .chart-legend .dot{width:9px; height:9px; border-radius:3px; display:inline-block;}
+  .chart-legend .dot.round{border-radius:50%;}
+
+  /* ---------- INSIGHT LIST ---------- */
+  .insight-list{display:flex; flex-direction:column; gap:14px;}
+  .insight{display:flex; gap:14px; align-items:flex-start;}
+  .insight .ico{
+    width:8px; height:8px; border-radius:50%; background:var(--accent); margin-top:7px; flex-shrink:0;
+  }
+  .insight p{font-size:13.5px; color:var(--muted); line-height:1.6;}
+  .insight p b{color:var(--text); font-weight:600;}
+
+  .callout{
+    border-radius:14px; padding:20px 22px; font-size:13.5px; line-height:1.65;
+    border:1px solid var(--card-border);
+  }
+  .callout-accent{background:var(--accent-soft); border-color:#EFC9CD; color:#613A40;}
+  .callout-accent b{color:var(--accent-strong);}
+  .callout-paper{background:var(--paper); color:var(--muted); border-color:var(--paper-border);}
+  .callout-paper b{color:var(--text);}
+  .callout-warn{background:var(--bad-soft); border-color:#EFC9CD; color:#613A40;}
+  .callout-warn b{color:var(--bad-dark);}
+
+  /* ---------- TIMELINE (BetPro) ---------- */
+  .timeline{display:flex; align-items:stretch; gap:0; margin-top:8px;}
+  .tl-step{flex:1; position:relative; padding:18px 16px 0; text-align:center;}
+  .tl-step::before{
+    content:''; position:absolute; top:6px; left:0; right:0; height:2px; background:var(--card-border);
+  }
+  .tl-step:first-child::before{left:50%;}
+  .tl-step:last-child::before{right:50%;}
+  .tl-dot{
+    position:absolute; top:0; left:50%; transform:translate(-50%,-50%);
+    width:12px; height:12px; border-radius:50%; background:var(--muted-2); border:3px solid var(--card);
+  }
+  .tl-step.active .tl-dot{background:var(--accent);}
+  .tl-step.future .tl-dot{background:var(--tier1);}
+  .tl-period{font-family:'JetBrains Mono'; font-size:11.5px; color:var(--muted-2); margin-bottom:4px;}
+  .tl-label{font-size:13px; font-weight:600; color:var(--text); margin-bottom:3px;}
+  .tl-sub{font-size:11.5px; color:var(--muted);}
+
+  /* ---------- ALERT TABLE ---------- */
+  table.data-table{width:100%; border-collapse:collapse; font-size:12.5px;}
+  table.data-table th{
+    text-align:left; color:var(--muted-2); font-weight:700; font-size:11px; text-transform:uppercase;
+    letter-spacing:0.05em; padding:10px 12px; border-bottom:1px solid var(--card-border);
+  }
+  table.data-table td{padding:10px 12px; border-bottom:1px solid #EFEFF1; color:var(--text); font-family:'JetBrains Mono';}
+  table.data-table td.muted{color:var(--muted-2);}
+  table.data-table tr:last-child td{border-bottom:none;}
+
+  footer{margin-top:70px; padding:26px 32px; border-top:1px solid var(--card-border); text-align:center; color:var(--muted-2); font-size:12px;}
+
+  @media (max-width: 980px){
+    .hero-stats{grid-template-columns:repeat(2,1fr);}
+    .grid-2, .grid-3, .grid-4{grid-template-columns:1fr;}
+    .thresholds{grid-template-columns:repeat(2,1fr);}
+    .navlinks{display:none;}
+  }
+</style>
+</head>
+<body>
+<nav class="topnav">
+  <div class="brand">
+    <div class="brand-mark">CA</div>
+    <div class="brand-text">Creator Ads <span>· CS Ops & AI Lead</span></div>
+  </div>
+  <div class="navlinks" id="navlinks">
+    <a href="#modelo">Health Score</a>
+    <a href="#quadrante">Quadrante Estratégico</a>
+    <a href="#retencao">Padrão de Retenção</a>
+    <a href="#betpro">BetPro</a>
+    <a href="#quickwash">Quick Wash</a>
+    <a href="#" id="fullscreenBtn" style="border:1px solid var(--card-border); background:#fff;">⛶ Tela cheia</a>
+  </div>
+</nav>
+
+<div class="wrap">
+<header class="hero" id="topo">
+  <div class="hero-top">
+    <div>
+      <div class="hero-eyebrow">Arquitetura de Processo & Portfólio</div>
+      <h1>Saúde do portfólio, <em>lógica de cálculo</em> e performance de campanha</h1>
+      <p class="lede">Consolidação da análise de 14 contas da carteira via framework de Health Score, do mapeamento estratégico por Valor × Maturidade e do racional de resultados da campanha Quick Wash.</p>
+    </div>
+    <div class="hero-note">Análise realizada com base na planilha disponibilizada. O modelo ideal usaria benchmarks internos da Creator Ads, com score definido por critérios absolutos.</div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card"><div class="num">14</div><div class="lbl">Contas na carteira analisadas</div></div>
+    <div class="stat-card"><div class="num">4</div><div class="lbl">Fatores ponderados no Health Score</div></div>
+    <div class="stat-card"><div class="num" style="color:var(--tier2-dark)">18,5%</div><div class="lbl">Taxa de engajamento Instagram · Quick Wash</div></div>
+    <div class="stat-card"><div class="num" style="color:var(--enterprise-dark)">R$1,8M</div><div class="lbl">Maior ticket da carteira · BetPro</div></div>
+  </div>
+</header>
+
+<main>
+
+  <!-- ============ HEALTH SCORE MODEL ============ -->
+  <section id="modelo">
+    <div class="section-head">
+      <div class="eyebrow">Parte 2 — Saúde do Portfólio</div>
+      <h2 class="section-title">Framework de Health Score</h2>
+      <p class="section-sub">Incorpora o status atual de ativação da conta e determina a ação de CS recomendada. Quatro fatores ponderados combinam estado presente, direção do investimento, profundidade de relacionamento e urgência financeira.</p>
+    </div>
+
+    <div class="grid grid-4">
+      <div class="factor-card">
+        <div class="factor-top"><div class="factor-name">Recência de<br>ativação</div><div class="factor-weight">35%</div></div>
+        <div class="factor-bar"><div style="width:35%;"></div></div>
+        <div class="factor-desc">Captura o estado presente da conta. Sem atividade recente, nenhum histórico salva a conta.</div>
+        <div class="factor-scale">
+          <div><span>Ativa</span><strong>100</strong></div>
+          <div><span>Nova</span><strong>80</strong></div>
+          <div><span>Inativa</span><strong>50</strong></div>
+          <div><span>Risco de churn</span><strong>20</strong></div>
+          <div><span>Churn</span><strong>0</strong></div>
+        </div>
+      </div>
+      <div class="factor-card">
+        <div class="factor-top"><div class="factor-name">Tendência de<br>investimento</div><div class="factor-weight">30%</div></div>
+        <div class="factor-bar"><div style="width:30%;"></div></div>
+        <div class="factor-desc">Analisa a direção do investimento. Uma conta ativa caindo −50% vale muito menos que uma ativa crescendo +100%.</div>
+      </div>
+      <div class="factor-card">
+        <div class="factor-top"><div class="factor-name">Profundidade de<br>relacionamento</div><div class="factor-weight">20%</div></div>
+        <div class="factor-bar"><div style="width:20%;"></div></div>
+        <div class="factor-desc">Nº de campanhas normalizado pela conta com mais campanhas. 11 campanhas = barreira de saída alta e maior propensão a renovar.</div>
+      </div>
+      <div class="factor-card">
+        <div class="factor-top"><div class="factor-name">Potencial de<br>ticket</div><div class="factor-weight">15%</div></div>
+        <div class="factor-bar"><div style="width:15%;"></div></div>
+        <div class="factor-desc">Ticket médio histórico normalizado. Não define o score — qualifica a urgência. Ticket alto em risco vale mais que ticket baixo em risco.</div>
+      </div>
+    </div>
+
+    <div class="thresholds">
+      <div class="threshold t-alerta"><div class="range">0 – 24</div><div class="name">Alerta urgente</div><div class="desc">Risco real de perda definitiva. Ação imediata — janela fechando.</div></div>
+      <div class="threshold t-recuperar"><div class="range">25 – 49</div><div class="name">Recuperar</div><div class="desc">Inativa com histórico relevante. Janela ainda aberta para reativação.</div></div>
+      <div class="threshold t-proteger"><div class="range">50 – 74</div><div class="name">Proteger</div><div class="desc">Ativa, mas com sinal de atenção. Monitorar e blindar o relacionamento.</div></div>
+      <div class="threshold t-expandir"><div class="range">75 – 100</div><div class="name">Expandir</div><div class="desc">Conta saudável com momentum. Foco em crescimento e aumento de frequência.</div></div>
+    </div>
+
+    <div class="section-head" style="margin-top:40px;">
+      <div class="eyebrow">Eixo complementar</div>
+      <h3 class="section-title" style="font-size:22px;">Eixo Maturidade de Relacionamento</h3>
+      <p class="section-sub">O Health Score mede o estado atual da conta. Este segundo eixo mede o vínculo construído ao longo do tempo — os dois juntos sustentam o exemplo auditado logo abaixo.</p>
+    </div>
+
+    <div class="ledger">
+      <div class="ledger-title"><b>Eixo 2 — Maturidade de Relacionamento</b><span>0–100</span></div>
+      <div class="ledger-line"><div class="lterm"><b>Recorrência</b> · nº de campanhas ÷ máximo da carteira (11) × 100</div><div class="lval">50%</div></div>
+      <div class="ledger-line"><div class="lterm"><b>Consistência trimestral</b> · trimestres com campanha ÷ 4 × 100</div><div class="lval">30%</div></div>
+      <div class="ledger-line"><div class="lterm"><b>Tendência</b> · variação TMV 1º→último trim. ativo: &gt;30% = 100 · estável = 50–75 · queda &gt;30% = 20</div><div class="lval">20%</div></div>
+      <div style="margin-top:10px; font-size:12.5px; color:var(--muted);">Fórmula: (Recorrência × 0,5) + (Consistência × 0,3) + (Tendência × 0,2)</div>
+    </div>
+
+    <div style="margin-top:20px;">
+      <div style="display:flex; gap:14px; margin-bottom:10px;">
+        <div style="flex:1; text-align:center; font-size:11.5px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--tier3-dark);">← Baixa maturidade</div>
+        <div style="flex:1; text-align:center; font-size:11.5px; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; color:var(--tier2-dark);">Alta maturidade →</div>
+      </div>
+      <div class="thresholds">
+        <div class="threshold" style="background:var(--tier3-soft); border-color:#DADBDC;">
+          <div class="range" style="color:var(--tier3-dark);">0 – 24</div>
+          <div class="name" style="color:var(--tier3-dark);">Vínculo inexistente</div>
+          <div class="desc">Sem histórico relevante de campanhas ou trimestres ativos. Relacionamento ainda não construído.</div>
+        </div>
+        <div class="threshold" style="background:#EFEAF2; border-color:#DCD0E2;">
+          <div class="range" style="color:#726983;">25 – 49</div>
+          <div class="name" style="color:#726983;">Vínculo inicial</div>
+          <div class="desc">Algum histórico, mas pouca recorrência ou consistência. Ainda não é um relacionamento consolidado.</div>
+        </div>
+        <div class="threshold" style="background:var(--tier2-soft); border-color:#DCD4E8;">
+          <div class="range" style="color:var(--tier2-dark);">50 – 74</div>
+          <div class="name" style="color:var(--tier2-dark);">Vínculo em consolidação</div>
+          <div class="desc">Histórico relevante de campanhas e presença trimestral. Base sólida para retomar, mesmo se inativa.</div>
+        </div>
+        <div class="threshold" style="background:var(--tier1-soft); border-color:#C9CCE0;">
+          <div class="range" style="color:var(--tier1);">75 – 100</div>
+          <div class="name" style="color:var(--tier1);">Vínculo âncora</div>
+          <div class="desc">Recorrência máxima, presença constante. O tipo de conta mais cara de perder — não só pelo valor, pelo histórico.</div>
+        </div>
+      </div>
+      <div style="margin-top:12px; font-size:12.5px; color:var(--muted); text-align:center;">Corte usado no quadrante estratégico: <b style="color:var(--text);">abaixo de 50 = baixa maturidade · a partir de 50 = alta maturidade.</b> TechPrime (67,4) está em <b style="color:var(--tier2-dark);">Vínculo em consolidação</b>, na metade superior da faixa alta.</div>
+    </div>
+
+    <div class="section-head" style="margin-top:40px;">
+      <div class="eyebrow">Exemplo auditado</div>
+      <h3 class="section-title" style="font-size:22px;">Health Score TechPrime — 9 campanhas · TMV R$2,4M · Inativa</h3>
+      <p class="section-sub">Demonstração auditada do cálculo — TechPrime · Tier 2 Crescimento · maior maturidade entre as inativas (67,4).</p>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="audit-card">
+        <div class="audit-head">
+          <div class="audit-label">Eixo Maturidade</div>
+          <div class="audit-formula">R × 0,5<br>+ C × 0,3<br>+ T × 0,2</div>
+        </div>
+        <div class="audit-total">67,4</div>
+
+        <div class="audit-row">
+          <div class="audit-row-top">
+            <div class="audit-row-name">Recorrência <span>(9 camp. ÷ 11 máx.)</span></div>
+            <div class="audit-row-calc">81,8 × 50% = <b>40,9</b></div>
+          </div>
+          <div class="audit-bar-track"><div class="audit-bar-fill" style="width:81.8%;"></div></div>
+        </div>
+        <div class="audit-row">
+          <div class="audit-row-top">
+            <div class="audit-row-name">Consistência <span>(3 trim. ativos ÷ 4)</span></div>
+            <div class="audit-row-calc">75,0 × 30% = <b>22,5</b></div>
+          </div>
+          <div class="audit-bar-track"><div class="audit-bar-fill" style="width:75%;"></div></div>
+        </div>
+        <div class="audit-row">
+          <div class="audit-row-top">
+            <div class="audit-row-name">Tendência <span>(Queda &gt;30% = 20)</span></div>
+            <div class="audit-row-calc">20,0 × 20% = <b>4,0</b></div>
+          </div>
+          <div class="audit-bar-track"><div class="audit-bar-fill" style="width:20%;"></div></div>
+        </div>
+
+        <div class="audit-footer">
+          <div class="audit-footer-label">Total Maturidade</div>
+          <div class="audit-footer-num">67,4</div>
+        </div>
+        <div class="scale-wrap">
+          <div class="scale-badge" style="left:67.4%; background:var(--tier2); box-shadow:0 2px 6px rgba(114,105,131,0.35);">67,4</div>
+          <div class="scale-track">
+            <div class="scale-seg" style="background:#EFEFEF;"></div>
+            <div class="scale-seg" style="background:#EFEFEF;"></div>
+            <div class="scale-seg active" style="background:var(--tier2);"></div>
+            <div class="scale-seg" style="background:#E8E9F0;"></div>
+          </div>
+          <div class="scale-labels">
+            <div style="color:var(--tier3-dark);">Inexistente</div>
+            <div style="color:var(--tier3-dark);">Inicial</div>
+            <div style="color:var(--tier2-dark);">Em consolidação</div>
+            <div style="color:var(--tier1);">Âncora</div>
+          </div>
+        </div>
+        <div style="margin-top:10px; font-size:12px; color:var(--muted-2); text-align:center;">Corte de referência: abaixo de 50 = baixa maturidade · acima de 50 = alta maturidade</div>
+        <span class="audit-tag maturidade">Maturidade alta — vínculo sólido</span>
+      </div>
+
+      <div class="audit-card">
+        <div class="audit-head">
+          <div class="audit-label">Health Score</div>
+          <div class="audit-formula">D1×0,35 + D2×0,30<br>+ D3×0,20 + D4×0,15</div>
+        </div>
+        <div class="audit-total">42,1</div>
+
+        <div class="audit-row">
+          <div class="audit-row-top">
+            <div class="audit-row-name">D1 — Status <span>(Inativa = 50)</span></div>
+            <div class="audit-row-calc">50,0 × 35% = <b>17,5</b></div>
+          </div>
+          <div class="audit-bar-track"><div class="audit-bar-fill" style="width:50%;"></div></div>
+        </div>
+        <div class="audit-row">
+          <div class="audit-row-top">
+            <div class="audit-row-name">D2 — Tendência <span>(Queda &gt;30% = 20)</span></div>
+            <div class="audit-row-calc">20,0 × 30% = <b>6,0</b></div>
+          </div>
+          <div class="audit-bar-track"><div class="audit-bar-fill" style="width:20%;"></div></div>
+        </div>
+        <div class="audit-row">
+          <div class="audit-row-top">
+            <div class="audit-row-name">D3 — Recorrência <span>(9 ÷ 11 = 81,8)</span></div>
+            <div class="audit-row-calc">81,8 × 20% = <b>16,4</b></div>
+          </div>
+          <div class="audit-bar-track"><div class="audit-bar-fill" style="width:81.8%;"></div></div>
+        </div>
+        <div class="audit-row">
+          <div class="audit-row-top">
+            <div class="audit-row-name">D4 — Ticket Norm. <span>(R$272k ÷ R$1,8M)</span></div>
+            <div class="audit-row-calc">15,1 × 15% = <b>2,3</b></div>
+          </div>
+          <div class="audit-bar-track"><div class="audit-bar-fill" style="width:15.1%;"></div></div>
+        </div>
+
+        <div class="audit-footer">
+          <div class="audit-footer-label">Total Health Score</div>
+          <div class="audit-footer-num">42,1</div>
+        </div>
+
+        <div class="scale-wrap">
+          <div class="scale-badge" style="left:42.1%;">42,1</div>
+          <div class="scale-track">
+            <div class="scale-seg s-alerta"></div>
+            <div class="scale-seg s-recuperar active"></div>
+            <div class="scale-seg s-proteger"></div>
+            <div class="scale-seg s-expandir"></div>
+          </div>
+          <div class="scale-labels">
+            <div class="sl-alerta">Alerta</div>
+            <div class="sl-recuperar">Recuperar</div>
+            <div class="sl-proteger">Proteger</div>
+            <div class="sl-expandir">Expandir</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout-paper" style="margin-top:18px;">
+      TechPrime tem maturidade de relacionamento alta <b>(67,4)</b> porque construiu 9 campanhas ao longo de 3 trimestres ativos — o vínculo existe e é sólido. Mas o Health Score é <b>42,1</b> porque a conta está inativa desde janeiro e o investimento caiu 85% do Q3 para o Q1. O limiar correto é <b>Recuperar</b> — inativa com histórico relevante, janela ainda aberta.
+    </div>
+  </section>
+
+  <!-- ============ QUADRANTE ESTRATÉGICO ============ -->
+  <section id="quadrante">
+    <div class="section-head">
+      <div class="eyebrow">Framework revisitado</div>
+      <h2 class="section-title">Quadrante estratégico — Valor × Maturidade</h2>
+      <p class="section-sub">Posiciona cada conta no espaço estratégico da carteira cruzando valor financeiro (0–100) com maturidade de relacionamento (0–100), calculado a partir da planilha de carteira real.</p>
+    </div>
+
+    <div class="grid grid-4">
+      <div class="card card-tight" style="border-color:#C9CCE0; background:var(--tier1-soft);">
+        <div class="card-label" style="color:var(--tier1-dark);">Alto valor · Alta maturidade</div>
+        <div style="font-family:'Space Grotesk'; font-weight:600; font-size:16px; margin:6px 0; color:var(--text);">Tier 1 Core</div>
+        <div style="font-size:12.5px; color:var(--muted);">Contas âncora — já provaram valor e construíram relacionamento. Perder uma custa duplamente: receita e histórico.</div>
+      </div>
+      <div class="card card-tight" style="border-color:#EFC9CD; background:var(--enterprise-soft);">
+        <div class="card-label" style="color:var(--enterprise-dark);">Alto valor · Baixa maturidade</div>
+        <div style="font-family:'Space Grotesk'; font-weight:600; font-size:16px; margin:6px 0; color:var(--text);">Enterprise / Aposta</div>
+        <div style="font-size:12.5px; color:var(--muted);">Financeiramente relevantes, operacionalmente incertas. Precisam de tratamento diferenciado — relacionamento ainda não construído.</div>
+      </div>
+      <div class="card card-tight" style="border-color:#DCD4E8; background:var(--tier2-soft);">
+        <div class="card-label" style="color:var(--tier2-dark);">Menor valor · Alta maturidade</div>
+        <div style="font-family:'Space Grotesk'; font-weight:600; font-size:16px; margin:6px 0; color:var(--text);">Tier 2 Crescimento</div>
+        <div style="font-size:12.5px; color:var(--muted);">Maior potencial de ascensão — a maturidade está lá, falta escalar o investimento.</div>
+      </div>
+      <div class="card card-tight" style="border-color:#E2E2E2; background:var(--tier3-soft);">
+        <div class="card-label" style="color:var(--tier3-dark);">Menor valor · Baixa maturidade</div>
+        <div style="font-family:'Space Grotesk'; font-weight:600; font-size:16px; margin:6px 0; color:var(--text);">Tier 3 Observar</div>
+        <div style="font-size:12.5px; color:var(--muted);">Contas novas ou que nunca construíram vínculo real. Pouco investimento de CS até mudarem de quadrante.</div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:18px;">
+      <div class="ledger">
+        <div class="ledger-title"><b>Eixo 1 — Valor Financeiro</b><span>0–100</span></div>
+        <div class="ledger-line"><div class="lterm"><b>TMV histórico</b> · receita total acumulada ÷ maior TMV da carteira × 100</div><div class="lval">60%</div></div>
+        <div class="ledger-line"><div class="lterm"><b>Ticket médio</b> · ticket médio da conta ÷ maior ticket da carteira × 100</div><div class="lval">40%</div></div>
+        <div style="margin-top:10px; font-size:12.5px; color:var(--muted);">Fórmula: (TMV_norm × 0,6) + (Ticket_norm × 0,4)</div>
+        <div style="margin-top:4px; font-size:12px; color:var(--muted-2);">Referência: TMV máx = BeautyGroup R$4,99M · Ticket máx = BetPro R$1,8M</div>
+      </div>
+      <div class="ledger">
+        <div class="ledger-title"><b>Eixo 2 — Maturidade de Relacionamento</b><span>0–100</span></div>
+        <div class="ledger-line"><div class="lterm"><b>Recorrência</b> · nº de campanhas ÷ máximo da carteira (11) × 100</div><div class="lval">50%</div></div>
+        <div class="ledger-line"><div class="lterm"><b>Consistência trimestral</b> · trimestres com campanha ÷ 4 × 100</div><div class="lval">30%</div></div>
+        <div class="ledger-line"><div class="lterm"><b>Tendência</b> · variação TMV 1º→último trim. ativo: &gt;30% = 100 · estável = 50–75 · queda &gt;30% = 20</div><div class="lval">20%</div></div>
+        <div style="margin-top:10px; font-size:12.5px; color:var(--muted);">Fórmula: (Recorrência × 0,5) + (Consistência × 0,3) + (Tendência × 0,2)</div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:18px; align-items:stretch;">
+      <div class="ledger">
+        <div class="ledger-title"><b>TechPrime — Eixo Valor</b><span>35,5</span></div>
+        <div class="ledger-line"><div class="lterm">TMV norm: R$2,45M ÷ R$4,99M × 100 = 49,1</div><div class="lval">× 0,6</div></div>
+        <div class="ledger-line"><div class="lterm">Ticket norm: R$272k ÷ R$1,8M × 100 = 15,1</div><div class="lval">× 0,4</div></div>
+        <div class="ledger-total"><div class="ltxt">49,1×0,6 + 15,1×0,4 =</div><div class="lnum">35,5</div></div>
+        <div style="margin-top:8px; font-size:12px; color:var(--muted-2);">Abaixo de 40 → menor valor</div>
+      </div>
+      <div class="callout callout-accent">
+        A conta parou, mas tem <b>motivo e estrutura para voltar</b>: TechPrime combina maturidade alta (67,4) com valor ainda modesto (35,5), o que a posiciona em <b>Tier 2 Crescimento</b> — vínculo construído em 3 trimestres ativos, porém investimento caiu 85% do Q3 ao Q1. Coerente com a classificação Recuperar do Health Score.
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:18px;">
+      <div class="card-label" style="margin-bottom:16px;">Carteira de 14 contas — mapa por quadrante <span style="text-transform:none; font-weight:500; color:var(--muted-2);">· eixos calculados a partir da planilha real · corte em 40 pts (Valor) e 50 pts (Maturidade)</span></div>
+      <svg viewBox="0 0 900 560" style="width:100%; height:auto; overflow:visible;" id="quadSvg">
+        <rect x="70" y="30" width="390" height="300" fill="#F5D9DB" opacity="0.6"/>
+        <rect x="460" y="30" width="390" height="300" fill="#DCDFEE" opacity="0.7"/>
+        <rect x="70" y="330" width="390" height="200" fill="#E9E9EA" opacity="0.7"/>
+        <rect x="460" y="330" width="390" height="200" fill="#E9DCED" opacity="0.65"/>
+        <line x1="460" y1="30" x2="460" y2="530" stroke="#CFC9DA" stroke-width="1.2"/>
+        <line x1="70" y1="330" x2="850" y2="330" stroke="#CFC9DA" stroke-width="1.2"/>
+        <text x="86" y="52" fill="#613A40" font-size="12.5" font-weight="700" font-family="Inter" letter-spacing="0.5">ENTERPRISE / APOSTA</text>
+        <text x="834" y="52" fill="#1D2548" font-size="12.5" font-weight="700" font-family="Inter" text-anchor="end" letter-spacing="0.5">TIER 1 CORE</text>
+        <text x="86" y="350" fill="#5B5C5C" font-size="12.5" font-weight="700" font-family="Inter" letter-spacing="0.5">TIER 3 OBSERVAR</text>
+        <text x="834" y="350" fill="#585165" font-size="12.5" font-weight="700" font-family="Inter" text-anchor="end" letter-spacing="0.5">TIER 2 CRESCIMENTO</text>
+        <text x="460" y="552" fill="#9DA0AC" font-size="12" font-family="Inter" text-anchor="middle" font-weight="600" letter-spacing="1">MATURIDADE DE RELACIONAMENTO →</text>
+        <text x="-280" y="24" fill="#9DA0AC" font-size="12" font-family="Inter" text-anchor="middle" font-weight="600" letter-spacing="1" transform="rotate(-90)">↑ VALOR FINANCEIRO</text>
+
+        <g font-family="Inter" font-size="13" font-weight="600">
+          <circle cx="520" cy="119" r="7" fill="#1D2548" stroke="#fff" stroke-width="2"/><text x="533" y="123" fill="#1D2548">BeautyGroup</text>
+          <circle cx="261" cy="222" r="7" fill="#845057" stroke="#fff" stroke-width="2"/><text x="274" y="226" fill="#1D2548">BetPro</text>
+          <circle cx="667" cy="271" r="7" fill="#1D2548" stroke="#fff" stroke-width="2"/><text x="680" y="275" fill="#1D2548">RetailX</text>
+          <circle cx="596" cy="353" r="7" fill="#726983" stroke="#fff" stroke-width="2"/><text x="609" y="357" fill="#1D2548">TechPrime</text>
+          <circle cx="383" cy="382" r="7" fill="#737474" stroke="#fff" stroke-width="2"/><text x="383" y="368" fill="#1D2548" text-anchor="middle">TelecomBR</text>
+          <circle cx="358" cy="402" r="7" fill="#737474" stroke="#fff" stroke-width="2"/><text x="358" y="424" fill="#1D2548" text-anchor="middle">AutoGroup</text>
+          <circle cx="744" cy="411" r="7" fill="#726983" stroke="#fff" stroke-width="2"/><text x="757" y="406" fill="#1D2548">BeverageCorp</text>
+          <circle cx="725" cy="422" r="7" fill="#726983" stroke="#fff" stroke-width="2"/><text x="738" y="440" fill="#1D2548">HealthPlus</text>
+          <circle cx="395" cy="449" r="7" fill="#737474" stroke="#fff" stroke-width="2"/><text x="408" y="453" fill="#1D2548">FitnessCo</text>
+          <circle cx="548" cy="460" r="7" fill="#726983" stroke="#fff" stroke-width="2"/><text x="548" y="446" fill="#1D2548" text-anchor="middle">DeliveryApp</text>
+          <circle cx="520" cy="470" r="7" fill="#726983" stroke="#fff" stroke-width="2"/><text x="520" y="491" fill="#1D2548" text-anchor="middle">FashionMart</text>
+          <circle cx="297" cy="482" r="7" fill="#737474" stroke="#fff" stroke-width="2"/><text x="284" y="478" fill="#1D2548" text-anchor="end">FinanceX</text>
+          <circle cx="332" cy="500" r="7" fill="#737474" stroke="#fff" stroke-width="2"/><text x="345" y="504" fill="#1D2548">NaturaCo</text>
+          <circle cx="297" cy="510" r="7" fill="#737474" stroke="#fff" stroke-width="2"/><text x="284" y="514" fill="#1D2548" text-anchor="end">FoodsBR</text>
+        </g>
+      </svg>
+      <div class="quad-legend">
+        <div class="li"><span class="dot" style="background:#1D2548"></span>Tier 1 Core</div>
+        <div class="li"><span class="dot" style="background:#845057"></span>Enterprise / Aposta</div>
+        <div class="li"><span class="dot" style="background:#726983"></span>Tier 2 Crescimento</div>
+        <div class="li"><span class="dot" style="background:#737474"></span>Tier 3 Observar</div>
+      </div>
+    </div>
+
+    <details class="card" style="margin-top:14px; cursor:pointer;">
+      <summary style="font-family:'Space Grotesk'; font-weight:600; font-size:14.5px; color:var(--text); cursor:pointer; outline:none;">Ver cálculo completo — Eixo Valor e Eixo Maturidade das 14 contas</summary>
+      <div style="overflow-x:auto; margin-top:16px;">
+        <table class="data-table">
+          <thead><tr><th>Conta</th><th>TMV Histórico</th><th>Ticket Médio</th><th>Campanhas</th><th>Eixo Valor</th><th>Eixo Maturidade</th><th>Quadrante</th></tr></thead>
+          <tbody>
+          <tr>
+            <td style="font-family:'Inter'; font-weight:600; color:var(--text);">BeautyGroup</td>
+            <td>R$4.991.885</td>
+            <td>R$998.377</td>
+            <td>5</td>
+            <td><b style="color:var(--accent-strong)">82,2</b></td>
+            <td><b style="color:var(--tier2-dark)">57,7</b></td>
+            <td><span style="display:inline-flex; align-items:center; gap:6px; font-family:'Inter'; font-weight:600; color:#1D2548;"><span style="width:8px;height:8px;margin-right:6px;border-radius:50%;background:#1D2548;display:inline-block;"></span>Tier 1 Core</span></td>
+          </tr>
+          <tr>
+            <td style="font-family:'Inter'; font-weight:600; color:var(--text);">BetPro</td>
+            <td>R$1.801.068</td>
+            <td>R$1.801.068</td>
+            <td>1</td>
+            <td><b style="color:var(--accent-strong)">61,6</b></td>
+            <td><b style="color:var(--tier2-dark)">24,5</b></td>
+            <td><span style="display:inline-flex; align-items:center; gap:6px; font-family:'Inter'; font-weight:600; color:#845057;"><span style="width:8px;height:8px;margin-right:6px;border-radius:50%;background:#845057;display:inline-block;"></span>Enterprise / Aposta</span></td>
+          </tr>
+          <tr>
+            <td style="font-family:'Inter'; font-weight:600; color:var(--text);">RetailX</td>
+            <td>R$3.698.969</td>
+            <td>R$336.270</td>
+            <td>11</td>
+            <td><b style="color:var(--accent-strong)">51,9</b></td>
+            <td><b style="color:var(--tier2-dark)">76,5</b></td>
+            <td><span style="display:inline-flex; align-items:center; gap:6px; font-family:'Inter'; font-weight:600; color:#1D2548;"><span style="width:8px;height:8px;margin-right:6px;border-radius:50%;background:#1D2548;display:inline-block;"></span>Tier 1 Core</span></td>
+          </tr>
+          <tr>
+            <td style="font-family:'Inter'; font-weight:600; color:var(--text);">TechPrime</td>
+            <td>R$2.450.000</td>
+            <td>R$272.222</td>
+            <td>9</td>
+            <td><b style="color:var(--accent-strong)">35,5</b></td>
+            <td><b style="color:var(--tier2-dark)">67,4</b></td>
+            <td><span style="display:inline-flex; align-items:center; gap:6px; font-family:'Inter'; font-weight:600; color:#726983;"><span style="width:8px;height:8px;margin-right:6px;border-radius:50%;background:#726983;display:inline-block;"></span>Tier 2 Crescimento</span></td>
+          </tr>
+          <tr>
+            <td style="font-family:'Inter'; font-weight:600; color:var(--text);">TelecomBR</td>
+            <td>R$1.521.949</td>
+            <td>R$507.316</td>
+            <td>3</td>
+            <td><b style="color:var(--accent-strong)">29,6</b></td>
+            <td><b style="color:var(--tier3-dark)">40,1</b></td>
+            <td><span style="display:inline-flex; align-items:center; gap:6px; font-family:'Inter'; font-weight:600; color:#737474;"><span style="width:8px;height:8px;margin-right:6px;border-radius:50%;background:#737474;display:inline-block;"></span>Tier 3 Observar</span></td>
+          </tr>
+          <tr>
+            <td style="font-family:'Inter'; font-weight:600; color:var(--text);">AutoGroup</td>
+            <td>R$1.456.800</td>
+            <td>R$364.200</td>
+            <td>4</td>
+            <td><b style="color:var(--accent-strong)">25,6</b></td>
+            <td><b style="color:var(--tier2-dark)">38,2</b></td>
+            <td><span style="display:inline-flex; align-items:center; gap:6px; font-family:'Inter'; font-weight:600; color:#737474;"><span style="width:8px;height:8px;margin-right:6px;border-radius:50%;background:#737474;display:inline-block;"></span>Tier 3 Observar</span></td>
+          </tr>
+          <tr>
+            <td style="font-family:'Inter'; font-weight:600; color:var(--text);">BeverageCorp</td>
+            <td>R$1.612.292</td>
+            <td>R$201.537</td>
+            <td>8</td>
+            <td><b style="color:var(--accent-strong)">23,9</b></td>
+            <td><b style="color:var(--tier2-dark)">86,4</b></td>
+            <td><span style="display:inline-flex; align-items:center; gap:6px; font-family:'Inter'; font-weight:600; color:#726983;"><span style="width:8px;height:8px;margin-right:6px;border-radius:50%;background:#726983;display:inline-block;"></span>Tier 2 Crescimento</span></td>
+          </tr>
+          <tr>
+            <td style="font-family:'Inter'; font-weight:600; color:var(--text);">HealthPlus</td>
+            <td>R$1.539.026</td>
+            <td>R$139.911</td>
+            <td>11</td>
+            <td><b style="color:var(--accent-strong)">21,6</b></td>
+            <td><b style="color:var(--tier2-dark)">84,0</b></td>
+            <td><span style="display:inline-flex; align-items:center; gap:6px; font-family:'Inter'; font-weight:600; color:#726983;"><span style="width:8px;height:8px;margin-right:6px;border-radius:50%;background:#726983;display:inline-block;"></span>Tier 2 Crescimento</span></td>
+          </tr>
+          <tr>
+            <td style="font-family:'Inter'; font-weight:600; color:var(--text);">FitnessCo</td>
+            <td>R$983.550</td>
+            <td>R$196.710</td>
+            <td>5</td>
+            <td><b style="color:var(--accent-strong)">16,2</b></td>
+            <td><b style="color:var(--tier3-dark)">41,7</b></td>
+            <td><span style="display:inline-flex; align-items:center; gap:6px; font-family:'Inter'; font-weight:600; color:#737474;"><span style="width:8px;height:8px;margin-right:6px;border-radius:50%;background:#737474;display:inline-block;"></span>Tier 3 Observar</span></td>
+          </tr>
+          <tr>
+            <td style="font-family:'Inter'; font-weight:600; color:var(--text);">DeliveryApp</td>
+            <td>R$896.800</td>
+            <td>R$149.467</td>
+            <td>6</td>
+            <td><b style="color:var(--accent-strong)">14,1</b></td>
+            <td><b style="color:var(--tier2-dark)">61,3</b></td>
+            <td><span style="display:inline-flex; align-items:center; gap:6px; font-family:'Inter'; font-weight:600; color:#726983;"><span style="width:8px;height:8px;margin-right:6px;border-radius:50%;background:#726983;display:inline-block;"></span>Tier 2 Crescimento</span></td>
+          </tr>
+          <tr>
+            <td style="font-family:'Inter'; font-weight:600; color:var(--text);">FashionMart</td>
+            <td>R$728.480</td>
+            <td>R$145.696</td>
+            <td>5</td>
+            <td><b style="color:var(--accent-strong)">12,0</b></td>
+            <td><b style="color:var(--tier2-dark)">57,7</b></td>
+            <td><span style="display:inline-flex; align-items:center; gap:6px; font-family:'Inter'; font-weight:600; color:#726983;"><span style="width:8px;height:8px;margin-right:6px;border-radius:50%;background:#726983;display:inline-block;"></span>Tier 2 Crescimento</span></td>
+          </tr>
+          <tr>
+            <td style="font-family:'Inter'; font-weight:600; color:var(--text);">FinanceX</td>
+            <td>R$420.000</td>
+            <td>R$210.000</td>
+            <td>2</td>
+            <td><b style="color:var(--accent-strong)">9,7</b></td>
+            <td><b style="color:var(--tier2-dark)">29,1</b></td>
+            <td><span style="display:inline-flex; align-items:center; gap:6px; font-family:'Inter'; font-weight:600; color:#737474;"><span style="width:8px;height:8px;margin-right:6px;border-radius:50%;background:#737474;display:inline-block;"></span>Tier 3 Observar</span></td>
+          </tr>
+          <tr>
+            <td style="font-family:'Inter'; font-weight:600; color:var(--text);">NaturaCo</td>
+            <td>R$312.544</td>
+            <td>R$104.181</td>
+            <td>3</td>
+            <td><b style="color:var(--accent-strong)">6,1</b></td>
+            <td><b style="color:var(--tier2-dark)">33,6</b></td>
+            <td><span style="display:inline-flex; align-items:center; gap:6px; font-family:'Inter'; font-weight:600; color:#737474;"><span style="width:8px;height:8px;margin-right:6px;border-radius:50%;background:#737474;display:inline-block;"></span>Tier 3 Observar</span></td>
+          </tr>
+          <tr>
+            <td style="font-family:'Inter'; font-weight:600; color:var(--text);">FoodsBR</td>
+            <td>R$175.000</td>
+            <td>R$87.500</td>
+            <td>2</td>
+            <td><b style="color:var(--accent-strong)">4,0</b></td>
+            <td><b style="color:var(--tier2-dark)">29,1</b></td>
+            <td><span style="display:inline-flex; align-items:center; gap:6px; font-family:'Inter'; font-weight:600; color:#737474;"><span style="width:8px;height:8px;margin-right:6px;border-radius:50%;background:#737474;display:inline-block;"></span>Tier 3 Observar</span></td>
+          </tr>
+          </tbody>
+        </table>
+        <div style="margin-top:14px; font-size:12px; color:var(--muted-2); line-height:1.6;">
+          Eixo Valor = (TMV ÷ R$4.991.885 × 100) × 0,6 + (Ticket ÷ R$1.801.068 × 100) × 0,4. Eixo Maturidade = (Campanhas ÷ 11 × 100) × 0,5 + (Trimestres ativos ÷ 4 × 100) × 0,3 + (Tendência TMV 1º→último trim. ativo) × 0,2. Divisor de quadrante: 40 pontos no Eixo Valor (referência do exemplo original) e 50 pontos no Eixo Maturidade (grade de leitura abaixo). TelecomBR (40,1) e FitnessCo (41,7) ficam em Tier 3 Observar porque, apesar de acima do corte de valor mais baixo da carteira, sua maturidade está abaixo de 50 — mesma leitura da grade ao lado.
+        </div>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ RETENÇÃO ============ -->
+  <section id="retencao">
+    <div class="section-head">
+      <div class="eyebrow">Padrão de segmento</div>
+      <h2 class="section-title">Análise de retenção — três contas, mesma queda</h2>
+      <p class="section-sub">RetailX, TelecomBR e TechPrime — três segmentos diferentes (Retail, Telecom, Tech) — começam a declinar no mesmo trimestre. Valores exatos da planilha de carteira.</p>
+    </div>
+
+    <div class="grid grid-3">
+      <div class="card card-tight">
+        <div class="card-label">RetailX</div>
+        <div class="num display" style="font-size:26px; font-weight:700; color:var(--bad-dark); margin:6px 0;">R$1,32M</div>
+        <div style="font-size:12px; color:var(--muted);">Q3/25 → R$0 no Q2/26 · ticket R$440k → R$70k</div>
+      </div>
+      <div class="card card-tight">
+        <div class="card-label">TechPrime</div>
+        <div class="num display" style="font-size:26px; font-weight:700; color:var(--tier2-dark); margin:6px 0;">R$735k</div>
+        <div style="font-size:12px; color:var(--muted);">9 campanhas · maior maturidade entre as inativas</div>
+      </div>
+      <div class="card card-tight">
+        <div class="card-label">TelecomBR</div>
+        <div class="num display" style="font-size:26px; font-weight:700; color:var(--enterprise-dark); margin:6px 0;">R$1,08M</div>
+        <div style="font-size:12px; color:var(--muted);">Q3/25 → R$0 no Q2/26 · ticket → R$60k</div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:18px; align-items:stretch;">
+      <div class="card">
+        <div class="card-label" style="margin-bottom:8px;">TMV por trimestre (R$) <span style="text-transform:none; font-weight:500; color:var(--muted-2);">· passe o mouse sobre os pontos</span></div>
+        <div class="chart-box" id="retentionChartBox" style="position:relative;">
+          <svg viewBox="0 0 600 300" style="width:100%; height:auto;">
+            <line x1="60" y1="240" x2="580" y2="240" stroke="#E7E8E9" stroke-width="1"/>
+            <line x1="60" y1="130" x2="580" y2="130" stroke="#EEEEF0" stroke-width="1"/>
+            <line x1="60" y1="20" x2="580" y2="20" stroke="#EEEEF0" stroke-width="1"/>
+            <text x="52" y="244" fill="#9DA0AC" font-size="11" font-family="Inter" text-anchor="end">0</text>
+            <text x="52" y="134" fill="#9DA0AC" font-size="11" font-family="Inter" text-anchor="end">700k</text>
+            <text x="52" y="24" fill="#9DA0AC" font-size="11" font-family="Inter" text-anchor="end">1,4M</text>
+
+            <polyline points="60,32.5 233,195.3 407,229 580,240" fill="none" stroke="#613A40" stroke-width="2.6"/>
+            <polyline points="60,69.8 233,180.5 407,230.5 580,240" fill="none" stroke="#845057" stroke-width="2.6"/>
+            <polyline points="60,124.5 233,195.2 407,222.7 580,240" fill="none" stroke="#726983" stroke-width="2.6"/>
+
+            <g>
+              <circle class="pt-hit" cx="60" cy="32.5" r="11" fill="transparent" data-label="RetailX" data-q="Q3/25" data-val="R$1.320.700"/><circle class="pt" cx="60" cy="32.5" r="4.5" fill="#613A40"/>
+              <circle class="pt-hit" cx="233" cy="195.3" r="11" fill="transparent" data-label="RetailX" data-q="Q4/25" data-val="R$284.251"/><circle class="pt" cx="233" cy="195.3" r="4.5" fill="#613A40"/>
+              <circle class="pt-hit" cx="407" cy="229" r="11" fill="transparent" data-label="RetailX" data-q="Q1/26" data-val="R$70.000"/><circle class="pt" cx="407" cy="229" r="4.5" fill="#613A40"/>
+              <circle class="pt-hit" cx="580" cy="240" r="11" fill="transparent" data-label="RetailX" data-q="Q2/26" data-val="R$0"/><circle class="pt" cx="580" cy="240" r="4.5" fill="#613A40"/>
+
+              <circle class="pt-hit" cx="60" cy="69.8" r="11" fill="transparent" data-label="TelecomBR" data-q="Q3/25" data-val="R$1.083.379"/><circle class="pt" cx="60" cy="69.8" r="4.5" fill="#845057"/>
+              <circle class="pt-hit" cx="233" cy="180.5" r="11" fill="transparent" data-label="TelecomBR" data-q="Q4/25" data-val="R$378.870"/><circle class="pt" cx="233" cy="180.5" r="4.5" fill="#845057"/>
+              <circle class="pt-hit" cx="407" cy="230.5" r="11" fill="transparent" data-label="TelecomBR" data-q="Q1/26" data-val="R$60.700"/><circle class="pt" cx="407" cy="230.5" r="4.5" fill="#845057"/>
+              <circle class="pt-hit" cx="580" cy="240" r="11" fill="transparent" data-label="TelecomBR" data-q="Q2/26" data-val="R$0"/><circle class="pt" cx="580" cy="240" r="4.5" fill="#845057"/>
+
+              <circle class="pt-hit" cx="60" cy="124.5" r="11" fill="transparent" data-label="TechPrime" data-q="Q3/25" data-val="R$735.000"/><circle class="pt" cx="60" cy="124.5" r="4.5" fill="#726983"/>
+              <circle class="pt-hit" cx="233" cy="195.2" r="11" fill="transparent" data-label="TechPrime" data-q="Q4/25" data-val="R$285.000"/><circle class="pt" cx="233" cy="195.2" r="4.5" fill="#726983"/>
+              <circle class="pt-hit" cx="407" cy="222.7" r="11" fill="transparent" data-label="TechPrime" data-q="Q1/26" data-val="R$110.000"/><circle class="pt" cx="407" cy="222.7" r="4.5" fill="#726983"/>
+              <circle class="pt-hit" cx="580" cy="240" r="11" fill="transparent" data-label="TechPrime" data-q="Q2/26" data-val="R$0"/><circle class="pt" cx="580" cy="240" r="4.5" fill="#726983"/>
+            </g>
+
+            <text x="60" y="262" fill="#6B7080" font-size="12" font-family="Inter" text-anchor="middle" font-weight="600">Q3/25</text>
+            <text x="233" y="262" fill="#6B7080" font-size="12" font-family="Inter" text-anchor="middle" font-weight="600">Q4/25</text>
+            <text x="407" y="262" fill="#6B7080" font-size="12" font-family="Inter" text-anchor="middle" font-weight="600">Q1/26</text>
+            <text x="580" y="262" fill="#6B7080" font-size="12" font-family="Inter" text-anchor="middle" font-weight="600">Q2/26</text>
+          </svg>
+          <div class="chart-tooltip" id="retentionTooltip"></div>
+          <div class="chart-legend">
+            <div class="li"><span class="dot round" style="background:#613A40"></span>RetailX</div>
+            <div class="li"><span class="dot round" style="background:#845057"></span>TelecomBR</div>
+            <div class="li"><span class="dot round" style="background:#726983"></span>TechPrime</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label" style="margin-bottom:14px;">O que esses dados têm em comum</div>
+        <div class="insight-list">
+          <div class="insight"><div class="ico"></div><p><b>Queda começa no mesmo trimestre</b> — Q3→Q4/2025, em três segmentos diferentes: Retail, Tech e Telecom.</p></div>
+          <div class="insight"><div class="ico"></div><p><b>Ticket por campanha também caiu</b> — não foi só redução de volume. RetailX: R$440k → R$70k. TelecomBR: R$1,08M → R$60k por campanha.</p></div>
+          <div class="insight"><div class="ico"></div><p><b>Padrão gradual até o zero</b> — nenhuma saiu abruptamente, o que sugere oportunidade de intervenção não aproveitada.</p></div>
+          <div class="insight"><div class="ico"></div><p><b>Hipótese:</b> fator externo comum (corte de budget de marketing em Q2/2025) ou ausência de processo ativo de renovação enquanto o declínio acontece.</p></div>
+          <div class="insight"><div class="ico"></div><p><b>Janela de Q2/2026 se abre agora</b> — TechPrime tem a maior maturidade entre as inativas (67,4): maior probabilidade de reativação com menor esforço comercial.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout-accent" style="margin-top:18px;">
+      <b>Leitura estratégica:</b> quando três contas de segmentos diferentes caem no mesmo trimestre, a causa raramente é interna a cada cliente. O dado aponta para um problema de processo de renovação — e a janela de planejamento de Q2/2026 está se abrindo agora.
+    </div>
+  </section>
+
+  <!-- ============ BETPRO ============ -->
+  <section id="betpro">
+    <div class="section-head">
+      <div class="eyebrow">Enterprise / Aposta</div>
+      <h2 class="section-title">BetPro — a oportunidade que está fechando</h2>
+    </div>
+
+    <div class="grid grid-4">
+      <div class="stat-card"><div class="num" style="color:var(--enterprise-dark)">R$1,8M</div><div class="lbl">Ticket único · maior da carteira</div></div>
+      <div class="stat-card"><div class="num">1</div><div class="lbl">Campanha · set/25, depois zero</div></div>
+      <div class="stat-card"><div class="num" style="color:var(--bad-dark)">3</div><div class="lbl">Trimestres sem campanha (Q4·Q1·Q2)</div></div>
+      <div class="stat-card"><div class="num" style="color:var(--tier1-dark)">Jun/26</div><div class="lbl">Copa do Mundo começa agora</div></div>
+    </div>
+
+    <div class="card" style="margin-top:18px;">
+      <div class="card-label" style="margin-bottom:20px;">Linha do tempo</div>
+      <div class="timeline">
+        <div class="tl-step active"><div class="tl-dot"></div><div class="tl-period">Set/25</div><div class="tl-label">Campanha ativa</div><div class="tl-sub">Único ciclo até hoje</div></div>
+        <div class="tl-step"><div class="tl-dot"></div><div class="tl-period">Q4/25 · Q1/26 · Q2/26</div><div class="tl-label">3 trimestres sem campanha</div><div class="tl-sub">Fora do pré-Copa inteiro</div></div>
+        <div class="tl-step future"><div class="tl-dot"></div><div class="tl-period">Jun/26</div><div class="tl-label">Copa do Mundo começa</div><div class="tl-sub">Maior investidor em mídia: apostas</div></div>
+        <div class="tl-step future"><div class="tl-dot"></div><div class="tl-period">Q3/26</div><div class="tl-label">Fases eliminatórias</div><div class="tl-sub">Maior audiência — janela ainda aberta</div></div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:18px;">
+      <div class="card">
+        <div class="card-label" style="margin-bottom:14px;">Por que a Copa muda tudo</div>
+        <div class="insight-list">
+          <div class="insight"><div class="ico"></div><p>Setor de apostas é o <b>maior investidor em mídia</b> durante a Copa do Mundo no Brasil.</p></div>
+          <div class="insight"><div class="ico"></div><p>BetPro ficou fora do pré-Copa inteiro: <b>Q4/25, Q1/26 e Q2/26</b>.</p></div>
+          <div class="insight"><div class="ico"></div><p>Fases eliminatórias (Q3/26) = <b>maior audiência e engajamento</b> da Copa — janela ainda aberta.</p></div>
+        </div>
+      </div>
+      <div class="callout callout-accent">
+        <b>Proposta específica:</b> creators de nicho esportivo + entretenimento com audiência qualificada para o produto. Velocidade e especificidade são o diferencial — não relacionamento, que ainda não existe.
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ QUICK WASH ============ -->
+  <section id="quickwash">
+    <div class="section-head">
+      <div class="eyebrow">Parte 3 — Excelência Operacional</div>
+      <h2 class="section-title" style="font-size:22px;">Racional dos cálculos — Quick Wash</h2>
+      <p class="section-sub">Como cada métrica da campanha foi obtida, antes de entrar nos resultados.</p>
+    </div>
+    <div class="grid grid-2">
+      <div class="ledger">
+        <div class="ledger-title"><b>1 · Engajamento por creator</b></div>
+        <div class="ledger-line"><div class="lterm">= Curtidas + Comentários + Compartilhamentos + Salvamentos</div></div>
+        <div class="ledger-line"><div class="lterm">Fórmula da planilha: =SUM(H:K). TikTok não tem Salvamentos → coluna zerada.</div></div>
+      </div>
+      <div class="ledger">
+        <div class="ledger-title"><b>2 · Taxa de Engajamento</b></div>
+        <div class="ledger-line"><div class="lterm">= Engajamento Total ÷ Alcance Total × 100</div></div>
+        <div class="ledger-line"><div class="lterm">IG: 55.731 ÷ 301.537 = 18,48% (bench 5% → 3,7×)</div></div>
+        <div class="ledger-line"><div class="lterm">TT: 28.029 ÷ 212.915 = 13,16% (bench 5% → 2,6×)</div></div>
+      </div>
+      <div class="ledger">
+        <div class="ledger-title"><b>3 · CPV real por plataforma</b></div>
+        <div class="ledger-line"><div class="lterm">= Investimento Total ÷ Views Totais</div></div>
+        <div class="ledger-line"><div class="lterm">IG: R$70.000 ÷ 729.509 = R$0,0960 (contr. R$0,15 → 36% abaixo ✓)</div></div>
+        <div class="ledger-line"><div class="lterm">TT: R$70.000 ÷ 256.053 = R$0,2734 (contr. R$0,25 → 9,4% acima ✗)</div></div>
+      </div>
+      <div class="ledger">
+        <div class="ledger-title"><b>4 · Colunas CPV IG / TT na planilha</b></div>
+        <div class="ledger-line"><div class="lterm">= CPV contratado − CPV real do creator</div></div>
+        <div class="ledger-line"><div class="lterm">Não é o CPV — é a diferença vs. contratado. Positivo → creator mais barato. Negativo → creator acima.</div></div>
+        <div class="ledger-line"><div class="lterm">IG contratado: R$0,15 · TT contratado: R$0,25</div></div>
+      </div>
+    </div>
+
+    <div class="section-head" style="margin-top:40px;">
+      <div class="eyebrow">Resultados</div>
+      <h2 class="section-title">Quick Wash — resultados reais vs. contratado</h2>
+      <p class="section-sub">Fonte: Quick_Wash_Resultados_da_Campanha_Ajustada.xlsx · 200 creators. Colunas de fórmula (Engajamento, TE, CPV) recalculadas a partir dos valores brutos.</p>
+    </div>
+
+    <div class="grid grid-4">
+      <div class="card card-tight" style="background:var(--tier1-soft); border-color:#C9CCE0;">
+        <div class="card-label" style="color:var(--tier1-dark);">Instagram · CPV</div>
+        <div class="num display" style="font-size:24px; font-weight:700; margin:6px 0; color:var(--text);">R$0,096</div>
+        <div style="font-size:12px; color:var(--muted);">Contratado R$0,15 · ✓ 36% abaixo — eficiente</div>
+      </div>
+      <div class="card card-tight" style="background:var(--tier1-soft); border-color:#C9CCE0;">
+        <div class="card-label" style="color:var(--tier1-dark);">Instagram · TE</div>
+        <div class="num display" style="font-size:24px; font-weight:700; margin:6px 0; color:var(--text);">18,5%</div>
+        <div style="font-size:12px; color:var(--muted);">Benchmark 5% · ✓ 3,7× acima do bench</div>
+      </div>
+      <div class="card card-tight" style="background:var(--bad-soft); border-color:#E6A8AD;">
+        <div class="card-label" style="color:var(--bad-dark);">TikTok · CPV</div>
+        <div class="num display" style="font-size:24px; font-weight:700; margin:6px 0; color:var(--text);">R$0,273</div>
+        <div style="font-size:12px; color:var(--muted);">Contratado R$0,25 · ✗ 9,4% acima — ineficiente</div>
+      </div>
+      <div class="card card-tight" style="background:var(--tier2-soft); border-color:#DCD4E8;">
+        <div class="card-label" style="color:var(--tier2-dark);">TikTok · TE</div>
+        <div class="num display" style="font-size:24px; font-weight:700; margin:6px 0; color:var(--text);">13,2%</div>
+        <div style="font-size:12px; color:var(--muted);">Benchmark 5% · ✓ 2,6× acima do bench</div>
+      </div>
+    </div>
+
+    <div class="grid grid-2" style="margin-top:18px;">
+      <div class="card">
+        <div class="card-label" style="margin-bottom:8px;">Views e alcance por plataforma</div>
+        <div class="chart-box">
+          <svg viewBox="0 0 400 280" style="width:100%; height:auto;">
+            <line x1="20" y1="220" x2="380" y2="220" stroke="#E7E8E9" stroke-width="1"/>
+            <text x="73" y="12" fill="#1D2548" font-size="12" font-family="Space Grotesk" font-weight="700" text-anchor="middle">730k</text>
+            <rect x="50" y="20" width="46" height="200" rx="5" fill="#1D2548"/>
+            <text x="127" y="125.3" fill="#1D2548" font-size="12" font-family="Space Grotesk" font-weight="700" text-anchor="middle">302k</text>
+            <rect x="104" y="137.3" width="46" height="82.7" rx="5" fill="#726983"/>
+            <text x="233" y="137.8" fill="#1D2548" font-size="12" font-family="Space Grotesk" font-weight="700" text-anchor="middle">256k</text>
+            <rect x="210" y="149.8" width="46" height="70.2" rx="5" fill="#1D2548"/>
+            <text x="287" y="149.6" fill="#1D2548" font-size="12" font-family="Space Grotesk" font-weight="700" text-anchor="middle">213k</text>
+            <rect x="264" y="161.6" width="46" height="58.4" rx="5" fill="#726983"/>
+            <text x="100" y="240" fill="#6B7080" font-size="13" font-family="Inter" text-anchor="middle" font-weight="600">Instagram</text>
+            <text x="260" y="240" fill="#6B7080" font-size="13" font-family="Inter" text-anchor="middle" font-weight="600">TikTok</text>
+          </svg>
+          <div class="chart-legend">
+            <div class="li"><span class="dot" style="background:#1D2548"></span>Views</div>
+            <div class="li"><span class="dot" style="background:#726983"></span>Alcance</div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-label" style="margin-bottom:8px;">Taxa de engajamento vs. benchmark 5%</div>
+        <div class="chart-box">
+          <svg viewBox="0 0 300 280" style="width:100%; height:auto;">
+            <line x1="20" y1="220" x2="280" y2="220" stroke="#E7E8E9" stroke-width="1"/>
+            <line x1="20" y1="174.5" x2="280" y2="174.5" stroke="#B16B75" stroke-width="1.4" stroke-dasharray="5,4"/>
+            <text x="284" y="171" fill="#845057" font-size="11" font-family="Inter" font-weight="700">5% bench</text>
+            <text x="95" y="40" fill="#1D2548" font-size="14" font-family="Space Grotesk" font-weight="700" text-anchor="middle">18,5%</text>
+            <rect x="60" y="52" width="70" height="168" rx="6" fill="#1D2548"/>
+            <text x="205" y="88.4" fill="#1D2548" font-size="14" font-family="Space Grotesk" font-weight="700" text-anchor="middle">13,2%</text>
+            <rect x="170" y="100.4" width="70" height="119.6" rx="6" fill="#726983"/>
+            <text x="95" y="240" fill="#6B7080" font-size="13" font-family="Inter" text-anchor="middle" font-weight="600">Instagram</text>
+            <text x="205" y="240" fill="#6B7080" font-size="13" font-family="Inter" text-anchor="middle" font-weight="600">TikTok</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout-warn" style="margin-top:30px;">
+      <b>⚠ Ponto de atenção — planilha Campanha Quick Wash.</b> Alcance vazio em 5 creators TikTok — sem Alcance, a Taxa de Engajamento (Engajamento ÷ Alcance) não pode ser calculada. Esses 5 creators foram excluídos do cálculo de TE do TikTok; a taxa de 13,2% considera apenas os creators com Alcance preenchido.
+    </div>
+
+    <div class="card" style="margin-top:16px; overflow-x:auto;">
+      <table class="data-table">
+        <thead><tr><th>ID</th><th>Plataforma</th><th>Seguidores</th><th>Views</th><th>Alcance</th><th>Curtidas</th><th>Coment.</th><th>Engaj.</th><th>Taxa E.</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>TikTok</td><td>6.475</td><td>2</td><td class="muted">vazio</td><td>0</td><td>0</td><td>0</td><td class="muted">—</td></tr>
+          <tr><td>31</td><td>TikTok</td><td>103.158</td><td>81</td><td class="muted">vazio</td><td>10</td><td>0</td><td>10</td><td class="muted">—</td></tr>
+          <tr><td>174</td><td>TikTok</td><td>46.945</td><td>19</td><td class="muted">vazio</td><td>2</td><td>0</td><td>2</td><td class="muted">—</td></tr>
+          <tr><td>184</td><td>TikTok</td><td>53.313</td><td>188</td><td class="muted">vazio</td><td>16</td><td>0</td><td>16</td><td class="muted">—</td></tr>
+          <tr><td>186</td><td>TikTok</td><td>46.244</td><td>229</td><td class="muted">vazio</td><td>26</td><td>0</td><td>29</td><td class="muted">—</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="section-head" style="margin-top:40px;">
+      <div class="eyebrow">Dados reais da planilha</div>
+      <h3 class="section-title" style="font-size:22px;">Taxa de engajamento por grupo de creators</h3>
+    </div>
+
+    <div class="grid grid-2" style="align-items:stretch;">
+      <div class="card">
+        <div class="chart-box">
+          <svg viewBox="0 0 400 280" style="width:100%; height:auto;">
+            <line x1="10" y1="220" x2="390" y2="220" stroke="#E7E8E9" stroke-width="1"/>
+            <text x="55" y="135.8" fill="#1D2548" font-size="14" font-family="Space Grotesk" font-weight="700" text-anchor="middle">13%</text>
+            <rect x="25" y="147.8" width="60" height="72.2" rx="6" fill="#613A40"/>
+            <text x="150" y="30.2" fill="#1D2548" font-size="14" font-family="Space Grotesk" font-weight="700" text-anchor="middle">32%</text>
+            <rect x="120" y="42.2" width="60" height="177.8" rx="6" fill="#1D2548"/>
+            <text x="245" y="146.9" fill="#1D2548" font-size="14" font-family="Space Grotesk" font-weight="700" text-anchor="middle">11%</text>
+            <rect x="215" y="158.9" width="60" height="61.1" rx="6" fill="#845057"/>
+            <text x="340" y="180.2" fill="#1D2548" font-size="14" font-family="Space Grotesk" font-weight="700" text-anchor="middle">5%</text>
+            <rect x="310" y="192.2" width="60" height="27.8" rx="6" fill="#B7B4BE"/>
+            <text x="55" y="238" fill="#6B7080" font-size="12.5" font-family="Inter" text-anchor="middle" font-weight="600">G1 · 110</text>
+            <text x="150" y="238" fill="#6B7080" font-size="12.5" font-family="Inter" text-anchor="middle" font-weight="600">G2 · 40</text>
+            <text x="245" y="238" fill="#6B7080" font-size="12.5" font-family="Inter" text-anchor="middle" font-weight="600">G3 · 50</text>
+            <text x="340" y="238" fill="#6B7080" font-size="12.5" font-family="Inter" text-anchor="middle" font-weight="600">Bench.</text>
+          </svg>
+        </div>
+        <div style="margin-top:12px; font-size:11.5px; color:var(--muted-2); font-family:'JetBrains Mono';">Alcance G1 260.806 · Eng G1 33.724 &nbsp;|&nbsp; Alcance G2 110.499 · Eng G2 34.994 &nbsp;|&nbsp; Alcance G3 143.147 · Eng G3 15.042</div>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:14px;">
+        <div class="card card-tight" style="border-left:3px solid var(--bad);">
+          <div style="display:flex; justify-content:space-between; align-items:baseline;"><div class="card-label">Grupo 1 · 110 creators</div><div style="font-family:'Space Grotesk'; font-weight:700; font-size:20px; color:var(--bad-dark);">13%</div></div>
+          <div style="font-size:12.5px; color:var(--muted); margin-top:6px; line-height:1.55;"><b style="color:var(--text)">Briefing precisava ser revisto.</b> Diretrizes contraditórias geravam feedbacks incoerentes da Guardian. 50 dos 110 precisaram regravar — o problema era de instrução, não de creator.</div>
+        </div>
+        <div class="card card-tight" style="border-left:3px solid var(--tier1);">
+          <div style="display:flex; justify-content:space-between; align-items:baseline;"><div class="card-label">Grupo 2 · 40 creators</div><div style="font-family:'Space Grotesk'; font-weight:700; font-size:20px; color:var(--tier1-dark);">32%</div></div>
+          <div style="font-size:12.5px; color:var(--muted); margin-top:6px; line-height:1.55;"><b style="color:var(--text)">Performou bem após o ajuste.</b> Com o briefing corrigido, o mesmo formato entregou 2,5× mais engajamento. Candidatos prioritários para reativação na próxima campanha.</div>
+        </div>
+        <div class="card card-tight" style="border-left:3px solid var(--enterprise);">
+          <div style="display:flex; justify-content:space-between; align-items:baseline;"><div class="card-label">Grupo 3 · 50 creators</div><div style="font-family:'Space Grotesk'; font-weight:700; font-size:20px; color:var(--enterprise-dark);">11%</div></div>
+          <div style="font-size:12.5px; color:var(--muted); margin-top:6px; line-height:1.55;"><b style="color:var(--text)">Campanha pausada — timing perdido.</b> A pausa impactou o cronograma e interrompeu o momentum do grupo do meio.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="callout callout-accent" style="margin-top:18px;">
+      <b>Conclusão para a renovação:</b> o retrabalho não foi desperdício — foi o que revelou como a campanha deveria ter funcionado desde o início. Com o briefing correto desde o começo, os 200 creators teriam potencial de entregar próximo dos 32% do grupo do meio. O processo melhorado já está provado pelos próprios dados da campanha.
+    </div>
+  </section>
+
+</main>
+</div>
+
+<footer>Creator Ads · CS Ops & AI Lead — Débora Nunes · Arquitetura de Processo & Portfólio</footer>
+
+<script>
+const links = document.querySelectorAll('.navlinks a');
+const sections = ['modelo','quadrante','retencao','betpro','quickwash'].map(id=>document.getElementById(id));
+const obs = new IntersectionObserver((entries)=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      links.forEach(l=>l.classList.remove('active'));
+      const match = document.querySelector('.navlinks a[href="#'+entry.target.id+'"]');
+      if(match) match.classList.add('active');
+    }
+  });
+}, { rootMargin:'-40% 0px -50% 0px', threshold:0 });
+sections.forEach(s=> s && obs.observe(s));
+
+const fsBtn = document.getElementById('fullscreenBtn');
+if (fsBtn) {
+  fsBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen().catch(()=>{});
+      fsBtn.textContent = '⛶ Sair da tela cheia';
+    } else {
+      document.exitFullscreen();
+      fsBtn.textContent = '⛶ Tela cheia';
+    }
+  });
+  document.addEventListener('fullscreenchange', () => {
+    fsBtn.textContent = document.fullscreenElement ? '⛶ Sair da tela cheia' : '⛶ Tela cheia';
+  });
+}
+
+(function(){
+  const box = document.getElementById('retentionChartBox');
+  const tooltip = document.getElementById('retentionTooltip');
+  if(!box || !tooltip) return;
+  box.querySelectorAll('.pt-hit').forEach(el=>{
+    el.addEventListener('mouseenter', ()=>{
+      tooltip.innerHTML = '<b>' + el.dataset.label + '</b> · ' + el.dataset.q + '<br>' + el.dataset.val;
+      tooltip.classList.add('visible');
+    });
+    el.addEventListener('mousemove', (e)=>{
+      const rect = box.getBoundingClientRect();
+      tooltip.style.left = (e.clientX - rect.left) + 'px';
+      tooltip.style.top = (e.clientY - rect.top) + 'px';
+    });
+    el.addEventListener('mouseleave', ()=>{
+      tooltip.classList.remove('visible');
+    });
+  });
+})();
+</script>
+
+</body>
+</html>
